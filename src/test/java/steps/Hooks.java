@@ -1,0 +1,22 @@
+package steps;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import utils.DriverManager;
+
+public class Hooks {
+    @Before
+    public void setUp() {
+        System.out.println("[HOOK] Abriendo navegador...");
+        DriverManager.driver = new ChromeDriver();
+        DriverManager.driver.manage().window().maximize();
+    }
+
+    @After
+    public void tearDown() {
+        System.out.println("[HOOK] Cerrando navegador...");
+        DriverManager.driver.quit();
+    }
+}
